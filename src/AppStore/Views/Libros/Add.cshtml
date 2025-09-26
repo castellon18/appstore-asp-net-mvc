@@ -1,0 +1,67 @@
+@model AppStore.Models.Domain.Libro;
+@{
+    ViewData["Title"] = "Agregar";
+}
+<div class="container bg-secondary border rounded shadow p-2 my-2">
+    <form asp-action="Add" asp-controller="Libros" method="post" enctype="multipart/form-data">
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title text-center mb-2 fw-semibold text-primary-emphasis text-uppercase">
+                    Agregar libro
+                </h2>
+            </div>
+            <div class="card-body">
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger fade show" role="alert"></div>
+
+                <div class="form-group mt-2">
+                    <label asp-for="Titulo" class="form-label"></label>
+                    <input asp-for="Titulo" class="form-control form-control-lg" />
+                    <span asp-validation-for="Titulo" class="text-danger mt-1 d-block"></span>
+                </div>
+                <div class="form-group mt-2">
+                    <label asp-for="Autor" class="form-label"></label>
+                    <input asp-for="Autor" class="form-control form-control-lg" />
+                    <span asp-validation-for="Autor" class="text-danger mt-1 d-block"></span>
+                </div>
+                <div class="form-group mt-2">
+                    <label asp-for="ImageFile" class="form-label"></label>
+                    <input asp-for="ImageFile" class="form-control form-control-lg" />
+                    <span asp-validation-for="ImageFile" class="text-danger mt-1 d-block"></span>
+                </div>
+                <div class="form-group col-4 mt-2">
+                    <label asp-for="Categorias" class="form-label"></label>
+                    <select asp-for="Categorias" asp-items="Model.CategoriasList" size="4" class="form-select" multiple>
+                        <option selected>Open this select menu</option>
+                    </select>
+                    <span asp-validation-for="Categorias" class="text-danger mt-1 d-block"></span>
+                </div>
+                <div class="form-group col-6 mt-2">
+                    <label asp-for="CreateDate" class="form-label"></label>
+                    <input asp-for="CreateDate" class="form-control form-control-lg" />
+                    <span asp-validation-for="CreateDate" class="text-danger mt-1 d-block"></span>
+                </div>
+            </div>
+            <div class="card-footer">
+                <button type="submit" class="btn btn-success btn-lg">Enviar</button>
+                <a asp-action="LibrosList" asp-controller="Libros" class="btn btn-secondary btn-lg" role="button">
+                    Cancelar
+                </a>
+            </div>
+        </div>
+    </form>
+</div>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    @if (TempData["ErrorMessage"] is not null)
+    {
+        <script>
+            Swal.fire({
+                title: 'Error',
+                text: '@TempData["ErrorMessage"]',
+                icon: 'error',
+                confirmButtonText: 'Cool'
+            });
+        </script>
+    }
+}

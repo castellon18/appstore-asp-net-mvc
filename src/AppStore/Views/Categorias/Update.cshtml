@@ -1,0 +1,48 @@
+@model AppStore.Models.Domain.Categoria;
+@{
+    ViewData["Title"] = "Actualizar";
+}
+<div class="container bg-secondary border rounded shadow p-2 my-2">
+    <form asp-action="Update" asp-controller="Categorias" method="post">
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title text-center mb-2 fw-semibold text-primary-emphasis text-uppercase">
+                    Actualizar Categoria
+                </h2>
+            </div>
+            <div class="card-body">
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger fade show" role="alert"></div>
+                <!--Se oculta este input para la captura y envio del id de la categoria a actualizar-->
+                <input type="hidden" asp-for="Id" class="form-control form-control-lg" />
+
+                <div class="form-group mt-2">
+                    <label asp-for="Nombre" class="form-label"></label>
+                    <input asp-for="Nombre" class="form-control form-control-lg" />
+                    <span asp-validation-for="Nombre" class="text-danger mt-1 d-block"></span>
+                </div>
+            </div>
+            <div class="card-footer">
+                <button type="submit" class="btn btn-success btn-lg">Enviar</button>
+                <a asp-action="CategoriasList" asp-controller="Categorias" class="btn btn-secondary btn-lg"
+                    role="button">
+                    Cancelar
+                </a>
+            </div>
+        </div>
+    </form>
+</div>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    @if (TempData["ErrorMessage"] is not null)
+    {
+        <script>
+            Swal.fire({
+                title: 'Error',
+                text: '@TempData["ErrorMessage"]',
+                icon: 'error',
+                confirmButtonText: 'Cool'
+            });
+        </script>
+    }
+}

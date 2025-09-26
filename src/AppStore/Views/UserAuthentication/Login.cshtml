@@ -1,0 +1,77 @@
+@model AppStore.Models.DTO.LoginModel;
+@{
+    ViewData["Title"] = "Login";
+}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-8 col-lg-6">
+            <div class="card shadow-lg p-4 p-md-5">
+                <div class="card-body">
+                    <h1 class="card-title text-center mb-3 fw-bold text-primary">📚 Iniciar Sesión</h1>
+                    <p class="card-subtitle text-center mb-4 text-muted">
+                        ¡Bienvenido de nuevo! Descubre tu próxima gran lectura.
+                    </p>
+
+                    <form asp-action="Login" asp-controller="UserAuthentication" method="post">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger fade show" role="alert"></div>
+                        <div class="mb-3">
+                            <label asp-for="UserName" class="form-label text-muted">User Name</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-person-circle"></i></span>
+                                <input type="text" class="form-control" asp-for="UserName"
+                                    placeholder="Nombre de usuario" required>
+                                <span asp-validation-for="UserName" class="text-danger mt-1 d-block"></span>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="Password" class="form-label text-muted">Password</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-lock-fill"></i></span>
+                                <input type="password" class="form-control" asp-for="Password"
+                                    placeholder="Ingresa tu contraseña" required>
+                                <span asp-validation-for="Password" class="text-danger mt-1 d-block"></span>
+                            </div>
+                        </div>
+
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="rememberMe">
+                            <label class="form-check-label text-muted" for="rememberMe">Recordarme</label>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg fw-bold">Acceder</button>
+                        </div>
+                        @if (TempData["Message"] is not null)
+                        {
+                            <div class="alert alert-danger" role="alert">
+                                @TempData["Message"]
+                            </div>
+                        }
+                    </form>
+
+                    <div class="text-center my-4 text-muted position-relative">
+                        <span class="bg-white px-2">O inicia sesión con:</span>
+                        <hr class="position-absolute top-50 w-100 start-0 z-n1">
+                    </div>
+
+                    <div class="d-grid gap-2 d-sm-flex justify-content-sm-center">
+                        <button class="btn btn-outline-danger w-100 w-sm-auto mb-2 mb-sm-0 me-sm-2">
+                            <i class="bi bi-google"></i> Google
+                        </button>
+                        <button class="btn btn-outline-primary w-100 w-sm-auto">
+                            <i class="bi bi-facebook"></i> Facebook
+                        </button>
+                    </div>
+
+                    <p class="text-center mt-4 text-muted">
+                        ¿No tienes una cuenta? <a href="#" class="text-decoration-none fw-bold">Regístrate aquí</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

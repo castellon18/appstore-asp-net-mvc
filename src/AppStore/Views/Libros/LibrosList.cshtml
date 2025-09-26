@@ -1,0 +1,82 @@
+@model AppStore.Models.DTO.LibroListVm;
+@{
+    ViewData["Title"] = "Lista";
+}
+<div class="container-fluid bg-secondary border rounded shadow p-2 my-2">
+    <div class="card">
+        <div class="card-header">
+            <h5 class="card-title">Lista de Libros</h5>
+        </div>
+        <div class="card-body">
+            <div>
+                <a asp-action="Add" asp-controller="Libros" class="btn btn-outline-primary">
+                    <i class="bi bi-plus-circle-fill me-2 me-sm-1 me-md-2"></i>
+                    Nuevo
+                </a>
+            </div>
+            <hr />
+            <table class="table table-striped table-hover">
+                <thead>
+                    <tr>
+                        <th scope="col">#</th>
+                        <th scope="col">Categoria</th>
+                        <th scope="col">Fecha Publicación</th>
+                        <th scope="col">Imagen</th>
+                        <th scope="col">Autor</th>
+                        <th scope="col">Accion</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.GetLibros?.Any() is true)
+                    {
+                        @foreach (var item in Model.GetLibros)
+                        {
+                            <tr>
+                                <th scope="row">@item.Id</th>
+                                <td>@item.NombreCategoria</td>
+                                <td>@item.CreateDate</td>
+                                <td>
+                                    <img src="/assets/upload/@item.Imagen" height="60" width="80" alt="@item.Titulo">
+                                </td>
+                                <td>@item.Autor</td>
+                                <td>
+                                    <a asp-action="Update" asp-controller="Libros" asp-route-id="@item.Id"
+                                        class="btn btn-outline-primary"><i class="bi bi-pencil-square"></i>
+                                    </a>
+                                    <a asp-action="Delete" asp-controller="Libros" asp-route-id="@item.Id"
+                                        class="btn btn-outline-danger"><i class="bi bi-trash3"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <div class="alert alert-warning d-flex align-items-center" role="alert">
+                            <svg class="bi flex-shrink-0 me-2" role="img" aria-label="Warning:">
+                                <use xlink:href="#exclamation-triangle-fill" />
+                            </svg>
+                            <div>
+                                No se encontraron libros para visualizar
+                            </div>
+                        </div>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @if (TempData["SuccessMessage"] is not null)
+    {
+        <script>
+            Swal.fire({
+                title: 'Éxito',
+                text: '@TempData["SuccessMessage"]',
+                icon: 'success',
+                confirmButtonText: 'Aceptar'
+            });
+        </script>
+    }
+}

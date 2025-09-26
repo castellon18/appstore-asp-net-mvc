@@ -1,0 +1,61 @@
+/* Espacio para que el contenido no quede oculto detrás del footer fijo */
+body {
+  padding-bottom: 80px; /* Ajusta según la altura del footer */
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Estilos para el View Index, del controlador Home */
+.card-view {
+  border-radius: 1rem;
+  border: none;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-view:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.175) !important;
+}
+
+.hero-banner {
+  background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+    url("https://images.unsplash.com/photo-1507842217343-583fd63db646?q=80&w=1770&auto=format&fit=crop");
+  background-size: cover;
+  background-position: center;
+  color: white;
+  padding: 10rem 0;
+}
+.icon-box {
+  font-size: 3rem;
+  color: #0d6efd; /* Color primario de Bootstrap */
+}
+
+/*Estilos para el View Login*/
+.text-primary {
+  color: var(--bs-primary) !important;
+}
+
+.btn-primary {
+  background-color: var(--bs-primary);
+  border-color: var(--bs-primary);
+  transition: background-color 0.3s ease;
+}
+
+.btn-primary:hover {
+  background-color: var(--bs-secondary);
+  border-color: var(--bs-secondary);
+}
+
+.input-group-text {
+  background-color: #f8f9fa;
+  border-right: none;
+  color: #6c757d;
+}
+
+.form-control {
+  border-left: none;
+}
+
+.form-control:focus {
+  box-shadow: 0 0 0 0.25rem rgba(75, 108, 183, 0.25);
+  border-color: var(--bs-primary);
+}

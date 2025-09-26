@@ -1,0 +1,61 @@
+@{
+  string userName = User?.Identity?.Name ?? string.Empty;
+}
+<nav class="navbar navbar-expand-lg bg-primary" data-bs-theme="dark">
+  <div class="container-fluid">
+    <button class="navbar-toggler mb-2" type="button" data-bs-toggle="collapse" data-bs-target="#navbarToggler"
+      aria-controls="navbarToggler" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarToggler">
+      <a class="navbar-brand fw-bold" href="#">Library Store</a>
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a asp-action="Index" asp-controller="Home" class="nav-link active" aria-current="page">Home</a>
+        </li>
+        <li class="nav-item">
+          <a asp-action="About" asp-controller="Home" class="nav-link">About</a>
+        </li>
+        @if (string.IsNullOrWhiteSpace(userName) is false)
+        {
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Admin
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" asp-action="CategoriasList" asp-controller="Categorias">Categorias</a></li>
+              <li>
+                <hr class="dropdown-divider">
+              </li>
+              <li><a class="dropdown-item" asp-action="LibrosList" asp-controller="Libros">Libros</a></li>
+            </ul>
+          </li>
+        }
+      </ul>
+      <div class="d-flex">
+        <div class="dropdown">
+          <button class="btn btn-primary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="bi bi-person-square"></i>
+          </button>
+          @if (string.IsNullOrWhiteSpace(userName))
+          {
+            <ul class="dropdown-menu dropdown-menu-lg-end">
+              <li><a class="dropdown-item" asp-action="Login" asp-controller="UserAuthentication">Login</a></li>
+            </ul>
+          }
+          else
+          {
+            <ul class="dropdown-menu dropdown-menu-lg-end">
+              <li><a class="dropdown-item" href="#">Usuarios</a></li>
+              <li>
+                <hr class="dropdown-divider">
+              </li>
+              <li><a class="dropdown-item" asp-action="Logout" asp-controller="UserAuthentication">Logout</a></li>
+            </ul>
+
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
